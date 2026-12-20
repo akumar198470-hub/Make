@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAKE Kempten | Brunch · Kaffee · Kuchen</title>
+<meta name="description" content="MAKE in Kempten (Allgäu): Frühstück bis 13:00 Uhr, Pfannengerichte, Toast, Kuchen, Schoko-Erdbeeren & Kaffee. Tisch per WhatsApp oder Google anfragen.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #f4f7f4;
+    --bg-green: #e5ede6;
+    --surface: #ffffff;
+    --ink: #1e2d24;
+    --muted: #55665c;
+    --green: #38664e;
+    --green-dark: #254736;
+    --accent: #b87a4b;
+    --border: #cddbd1;
+    --wa: #1f9d55;
+    --google: #2b5b84;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+  .demo-bar {
+    background: var(--green-dark);
+    color: #eaf2ec;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 7px 12px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(244, 247, 244, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 78px;
+    gap: 14px;
+  }
+  .brand { display: inline-flex; flex-direction: column; text-decoration: none; }
+  .brand strong {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--green-dark);
+    line-height: 1;
+  }
+  .brand span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 3px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .nav-links { display: flex; align-items: center; gap: 22px; margin-right: 6px; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .nav-links a:hover { color: var(--green); }
+  .res-pill {
+    background: var(--green);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .menu-btn {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mobile-menu {
+    display: none;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 22px 18px;
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block;
+    padding: 12px 4px;
+    text-decoration: none;
+    font-size: 13.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-menu a:last-child { border-bottom: 0; }
+
+  /* Scroll Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .75s var(--ease), transform .75s var(--ease);
+    will-change: opacity, transform;
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .delay-1 { transition-delay: .1s; }
+  .delay-2 { transition-delay: .2s; }
+  .delay-3 { transition-delay: .3s; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* Hero mit komplettem Hintergrundbild */
+  .hero {
+    position: relative;
+    padding: 108px 0 112px;
+    background:
+      linear-gradient(105deg, rgba(23, 41, 32, 0.88) 0%, rgba(23, 41, 32, 0.72) 55%, rgba(23, 41, 32, 0.55) 100%),
+      url("cafe-interior.jpg") center / cover no-repeat;
+    color: #f4f7f4;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { max-width: 700px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #d7ebd9;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: #9fc5ad; }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.03;
+    margin: 0 0 18px;
+    color: #fff;
+  }
+  h1 em { font-style: italic; color: #cbe3d1; }
+  .hero-lead {
+    font-size: 17px;
+    color: #e4ede6;
+    max-width: 580px;
+    margin: 0 0 30px;
+  }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-wa {
+    background: var(--wa);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 15px 24px;
+    border-radius: 10px;
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border-radius: 10px;
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+  /* Sections */
+  .section { padding: 78px 0; }
+  .section-green {
+    background: var(--bg-green);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .kicker {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.2vw, 46px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .sec-lead { font-size: 16px; color: var(--muted); max-width: 640px; margin: 0 0 38px; }
+
+  /* Warum MAKE */
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 24px;
+    box-shadow: 0 10px 24px rgba(30, 45, 36, 0.05);
+  }
+  .why-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .why-card h3 { margin: 0 0 8px; font-size: 18.5px; color: var(--ink); }
+  .why-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  /* Menü Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .dish {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .dish h4 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+  .dish p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .price {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-dark);
+    white-space: nowrap;
+  }
+
+  /* Galerie */
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .gal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0;
+  }
+  .gal-card img { width: 100%; height: 235px; object-fit: cover; display: block; }
+  .gal-card figcaption { padding: 12px 14px; font-size: 13px; color: var(--muted); }
+  .gal-card figcaption strong { display: block; color: var(--ink); font-size: 14px; }
+
+  /* Reservierung */
+  .res-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 30px; align-items: start; }
+  .res-card, .res-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+  }
+  .res-card h3 { font-family: var(--serif); font-size: 30px; margin: 0 0 10px; color: var(--ink); }
+  .res-card > p { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+  .info-rows { display: grid; gap: 14px; font-size: 14.5px; }
+  .info-rows strong { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); }
+  .google-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .google-link {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--bg-green);
+    border: 1px solid var(--border);
+    color: var(--green-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 9px;
+  }
+  .google-link:hover { border-color: var(--green); }
+
+  .res-form { display: grid; gap: 15px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+  }
+  textarea { min-height: 82px; resize: vertical; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wa-submit {
+    background: var(--wa);
+    color: #fff;
+    border: 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .google-submit {
+    background: var(--google);
+    color: #fff;
+    border: 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .hint { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+  footer {
+    background: var(--green-dark);
+    color: #e4ede6;
+    padding: 26px 0;
+    font-size: 13px;
+  }
+  .foot-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  .mobile-dock {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(244, 247, 244, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .mobile-dock a {
+    flex: 1; text-align: center; text-decoration: none;
+    padding: 12px 10px; border-radius: 10px; font-weight: 800; font-size: 13.5px;
+  }
+  .dock-menu { border: 1px solid var(--border); color: var(--ink); background: var(--surface); }
+  .dock-wa { background: var(--wa); color: #fff; }
+
+  @media (max-width: 960px) {
+    .why-grid, .res-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .menu-panel.active { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .menu-btn { display: inline-block; }
+  }
+  @media (max-width: 600px) {
+    body { padding-bottom: 68px; }
+    .hero { padding: 78px 0 84px; }
+    .gallery-grid, .form-row, .btn-row { grid-template-columns: 1fr; }
+    .mobile-dock { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Web-Entwurf · MAKE Kempten · Brunch · Kaffee · Kuchen</div>
+
+<header>
+  <div class="wrap nav-bar">
+    <a class="brand" href="#top">
+      <strong>MAKE</strong>
+      <span>Brunch · Kaffee · Kuchen</span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#warum-make">Warum MAKE</a>
+        <a href="#menue">Menü</a>
+        <a href="#einblicke">Einblicke</a>
+        <a href="#reservieren">Reservieren</a>
+      </nav>
+      <a class="res-pill" href="#reservieren">Tisch anfragen</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false">Menü</button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobiles Menü">
+    <a href="#warum-make">Warum MAKE</a>
+    <a href="#menue">Speise- &amp; Getränkekarte</a>
+    <a href="#einblicke">Einblicke</a>
+    <a href="#reservieren">Tisch reservieren</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-inner reveal">
+    <div class="eyebrow">Kempten (Allgäu) · Frühstück bis 13:00 Uhr</div>
+    <h1>Warmer Brunch, <em>feiner Kaffee</em> &amp; süße Momente.</h1>
+    <p class="hero-lead">Von herzhaften Pfannengerichten und knusprigem Toast über hausgemachte Kuchen bis zu Schoko-Erdbeeren – bei MAKE in Kempten startest du entspannt in den Tag[cite: 12, 13, 15, 17].</p>
+    <div class="hero-btns">
+      <a class="btn-wa" href="#reservieren">Per WhatsApp oder Google anfragen</a>
+      <a class="btn-ghost" href="#menue">Karte ansehen</a>
+    </div>
+  </div>
+</section>
+
+<section id="warum-make" class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Referenz-Struktur</p>
+      <h2>Warum MAKE?</h2>
+      <p class="sec-lead">Ein gemütliches Café in Kempten, das Frühstücksklassiker, liebevolle Details und entspannte Atmosphäre verbindet[cite: 11, 14, 17].</p>
+    </div>
+
+    <div class="why-grid">
+      <article class="why-card reveal delay-1">
+        <div class="why-num">01</div>
+        <h3>Ehrliches Frühstück bis 13:00 Uhr</h3>
+        <p>Frühstücksteller, warme Pfannengerichte wie Menemen oder Sucuk mit Ei sowie frisch belegte Toasts für Frühaufsteher und Langschläfer[cite: 17, 19].</p>
+      </article>
+      <article class="why-card reveal delay-2">
+        <div class="why-num">02</div>
+        <h3>Kuchen, Pistazien &amp; Schoko-Erdbeeren</h3>
+        <p>Täglich frische Vitrine mit Torten, Gebäck und Schoko-Erdbeeren – ideal für eine Pause am Nachmittag[cite: 12, 13, 15, 17].</p>
+      </article>
+      <article class="why-card reveal delay-3">
+        <div class="why-num">03</div>
+        <h3>Regionale Akzente &amp; Wohlfühl-Raum</h3>
+        <p>Warme Kupferleuchten, Allgäuer Imkerhonig an der Theke und ein helles, stilvolles Ambiente in Kempten[cite: 11, 13, 14].</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="menue" class="section section-green">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Aus der Kreidetafel</p>
+      <h2>Menü &amp; Getränke</h2>
+      <p class="sec-lead">Alle Preise und Extras orientieren sich an den ausgehängten Tafeln im Café (Änderungen vorbehalten)[cite: 17, 18, 19, 20].</p>
+    </div>
+
+    <div class="tabs reveal delay-1" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="fruehstueck">Frühstück &amp; Pfannen</button>
+      <button class="tab-btn" type="button" data-tab="toast">Toast &amp; Müsli</button>
+      <button class="tab-btn" type="button" data-tab="kaffee">Kaffee &amp; Süßes</button>
+    </div>
+
+    <div class="menu-panel active reveal delay-2" id="tab-fruehstueck">
+      <div class="dish">
+        <div><h4>Frühstücksteller</h4><p>Käse, Brot, Oliven, Gemüse &amp; Obst, 1× gekochtes Ei, Rinderschinken, versch. Aufstriche, 1× Tee &amp; O-Saft[cite: 17, 20].</p></div>
+        <span class="price">15,00 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Pfannengerichte</h4><p>Sucuk + Tomate, Sucuk mit Ei oder Menemen[cite: 17, 19, 20].</p></div>
+        <span class="price">9,50 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Extras (Käse / Rinderschinken)</h4><p>Käse +2,50 € · Rinderschinken +3,50 €[cite: 17, 18, 19].</p></div>
+        <span class="price">ab 2,50 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Brotkorb &amp; Schälchen</h4><p>Brotkorb +3–4 € · Schälchen +2,50–3,00 €[cite: 17, 18, 19].</p></div>
+        <span class="price">ab 2,50 €</span>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-toast">
+      <div class="dish">
+        <div><h4>Grilled Cheese Toast</h4><p>Warm, knusprig und herzhaft[cite: 17, 18, 19].</p></div>
+        <span class="price">5,00 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Sucuk Toast / Pute Toast</h4><p>Frisch zubereitet als Snack oder Brunch[cite: 17, 18, 19].</p></div>
+        <span class="price">6,50 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Special Toast</h4><p>Mit Tee, Sucuk mit Ei, Salat &amp; Tomate[cite: 17, 18, 19].</p></div>
+        <span class="price">8,50 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Müsli-Bowl</h4><p>Joghurt, Granola, Chia-Pudding &amp; Früchte[cite: 17, 18, 19].</p></div>
+        <span class="price">8,50 €</span>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-kaffee">
+      <div class="dish">
+        <div><h4>Espresso / Türk. Tee</h4><p>Espresso 2,00 € · Türk. Tee 1,50 €[cite: 17, 18, 19].</p></div>
+        <span class="price">ab 1,50 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Cappuccino / Café Crème</h4><p>Café Crème 3,20 € · Cappuccino 3,50–3,80 €[cite: 17, 18, 19].</p></div>
+        <span class="price">ab 3,20 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Latte Macchiato / Milchkaffee</h4><p>Türk. Kaffee &amp; Espresso Macchiato je 3,00 € · Latte/Milchkaffee 3,90–4,50 €[cite: 17, 18, 19].</p></div>
+        <span class="price">ab 3,00 €</span>
+      </div>
+      <div class="dish">
+        <div><h4>Schoko-Erdbeeren &amp; Kuchen</h4><p>Schoko-Erdbeeren 5,50 € · Tageskuchen &amp; Gebäck aus der Vitrine[cite: 12, 13, 16, 17].</p></div>
+        <span class="price">5,50 €</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="einblicke" class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Impressionen</p>
+      <h2>Einblicke ins Café</h2>
+      <p class="sec-lead">Deine hochgeladenen Fotos direkt an den passenden Stellen eingebunden[cite: 11, 12, 14, 16].</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gal-card reveal delay-1">
+        <img src="theke-kuchen.jpg" alt="Kuchenvitrine und Waage bei MAKE" onerror="this.style.background='#cddbd1';">
+        <figcaption><strong>Frische Kuchenvitrine</strong>Torten, Gebäck &amp; Tagesangebote[cite: 13, 15].</figcaption>
+      </figure>
+      <figure class="gal-card reveal delay-2">
+        <img src="schoko-erdbeeren.jpg" alt="Schoko-Erdbeeren im Becher von MAKE" onerror="this.style.background='#cddbd1';">
+        <figcaption><strong>Schoko-Erdbeeren</strong>Feine Schokolade &amp; frische Beeren[cite: 12].</figcaption>
+      </figure>
+      <figure class="gal-card reveal delay-3">
+        <img src="pistazien-gebaeck.jpg" alt="Pistazien-Gebäck auf Keramik" onerror="this.style.background='#cddbd1';">
+        <figcaption><strong>Feines Gebäck</strong>Knusprig &amp; aromatisch serviert[cite: 16].</figcaption>
+      </figure>
+      <figure class="gal-card reveal delay-3">
+        <img src="honig.jpg" alt="Honiggläser auf der Theke" onerror="this.style.background='#cddbd1';">
+        <figcaption><strong>Lokale Produkte</strong>Imkerhonig &amp; Aufstriche[cite: 14].</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="reservieren" class="section section-green">
+  <div class="wrap res-grid">
+    <div class="res-card reveal">
+      <h3>Reservierung &amp; Google</h3>
+      <p>Sende deine Anfrage direkt per WhatsApp oder über Google (E-Mail/Gmail) – und finde den Standort sofort auf Google Maps.</p>
+      <div class="info-rows">
+        <div><strong>Café</strong><span>MAKE · Brunch · Kaffee · Kuchen · Kempten[cite: 11, 17]</span></div>
+        <div><strong>Lage</strong><span>Ecke Lindauer Str. / Frühlingsstraße, Kempten[cite: 11]</span></div>
+        <div><strong>Frühstückszeit</strong><span>Bis 13:00 Uhr (laut Tafel)[cite: 17]</span></div>
+      </div>
+      <div class="google-links">
+        <a class="google-link" href="https://maps.app.goo.gl/tz5UUfA5L7vH8U366" target="_blank" rel="noopener">Google Maps öffnen</a>
+        <a class="google-link" href="https://www.google.com/search?q=MAKE+Cafe+Kempten" target="_blank" rel="noopener">Auf Google ansehen</a>
+      </div>
+    </div>
+
+    <form class="res-form reveal delay-1" id="resForm">
+      <div class="form-row">
+        <div><label for="gName">Name *</label><input id="gName" required placeholder="Dein Name"></div>
+        <div><label for="gPeople">Personen *</label>
+          <select id="gPeople">
+            <option>2 Personen</option><option>3 Personen</option><option>4 Personen</option><option>5–6 Personen</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div><label for="gDate">Datum *</label><input id="gDate" type="date" required></div>
+        <div><label for="gTime">Uhrzeit *</label><input id="gTime" type="time" value="10:30" required></div>
+      </div>
+      <div><label for="gNote">Wunsch / Hinweis</label><textarea id="gNote" placeholder="z. B. Kinderstuhl, Fensterplatz, Allergien..."></textarea></div>
+      <div class="btn-row">
+        <button class="wa-submit" type="submit" data-channel="wa">💬 Per WhatsApp</button>
+        <button class="google-submit" type="button" id="googleMailBtn">G Anfrage per Google</button>
+      </div>
+      <p class="hint">Vor Live-Schaltung <code>WA_NUMBER</code> und <code>GOOGLE_MAIL_TO</code> im Script ergänzen.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>© MAKE Kempten · Brunch · Kaffee · Kuchen</span>
+    <span>Entwurf mit Referenz „Warum MAKE?“</span>
+  </div>
+</footer>
+
+<div class="mobile-dock">
+  <a class="dock-menu" href="#menue">Menü</a>
+  <a class="dock-wa" href="#reservieren">Reservieren</a>
+</div>
+
+<script>
+  var WA_NUMBER = "498310000000"; // Echte WhatsApp-Nummer von MAKE im Format 49...
+  var GOOGLE_MAIL_TO = "reservierung@make-kempten.de"; // Echte Zieladresse für Gmail/Google-Anfragen
+
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in-view"); });
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".menu-panel").forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuBtn.addEventListener("click", function () {
+    var open = mobileMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  function buildMessage() {
+    var msg = "Hallo MAKE Team,\nich möchte einen Tisch reservieren:\n\n" +
+      "Name: " + document.getElementById("gName").value + "\n" +
+      "Personen: " + document.getElementById("gPeople").value + "\n" +
+      "Datum: " + document.getElementById("gDate").value + "\n" +
+      "Uhrzeit: " + document.getElementById("gTime").value + " Uhr";
+    var note = document.getElementById("gNote").value.trim();
+    if (note) msg += "\nHinweis: " + note;
+    return msg;
+  }
+
+  var form = document.getElementById("resForm");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
+  });
+
+  document.getElementById("googleMailBtn").addEventListener("click", function () {
+    if (!form.reportValidity()) return;
+    var subject = "Tischreservierung MAKE Kempten – " + document.getElementById("gDate").value;
+    var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+      encodeURIComponent(GOOGLE_MAIL_TO) +
+      "&su=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(buildMessage());
+    window.open(gmailUrl, "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
