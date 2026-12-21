@@ -66,22 +66,18 @@
     min-height: 78px;
     gap: 14px;
   }
-  .brand { display: inline-flex; flex-direction: column; text-decoration: none; }
-  .brand strong {
-    font-family: var(--serif);
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--green-dark);
-    line-height: 1;
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
   }
-  .brand span {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 700;
-    margin-top: 3px;
+  .brand-logo-img {
+    height: 46px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    filter: invert(1) hue-rotate(180deg) contrast(1.1);
+    mix-blend-mode: multiply;
   }
   .nav-right { display: flex; align-items: center; gap: 14px; }
   .nav-links { display: flex; align-items: center; gap: 22px; margin-right: 6px; }
@@ -152,45 +148,73 @@
     .reveal { opacity: 1; transform: none; transition: none; }
   }
 
-  /* Hero mit komplettem Hintergrundbild */
+  /* Hero mit komplettem Hintergrundbild & zentriertem Logo */
   .hero {
     position: relative;
-    padding: 108px 0 112px;
-    background:
-      linear-gradient(105deg, rgba(23, 41, 32, 0.88) 0%, rgba(23, 41, 32, 0.72) 55%, rgba(23, 41, 32, 0.55) 100%),
-      url("cafe-interior.jpg") center / cover no-repeat;
+    overflow: hidden;
+    padding: 118px 0 120px;
+    background: #18271f;
     color: #f4f7f4;
     border-bottom: 1px solid var(--border);
   }
-  .hero-inner { max-width: 700px; }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: #d7ebd9;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
   }
-  .eyebrow::before { content: ""; width: 26px; height: 2px; background: #9fc5ad; }
-  h1 {
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 33, 25, 0.72) 0%,
+      rgba(18, 33, 25, 0.62) 55%,
+      rgba(18, 33, 25, 0.80) 100%
+    );
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 14px;
+  }
+  .hero-logo-img {
+    width: min(500px, 90vw);
+    height: auto;
+    display: block;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.45));
+  }
+
+  .hero-slogan {
     font-family: var(--serif);
-    font-size: clamp(44px, 6vw, 72px);
-    font-weight: 700;
-    line-height: 1.03;
-    margin: 0 0 18px;
+    font-size: clamp(28px, 3.8vw, 42px);
+    font-weight: 600;
+    line-height: 1.18;
+    margin: 8px 0 30px;
     color: #fff;
   }
-  h1 em { font-style: italic; color: #cbe3d1; }
-  .hero-lead {
-    font-size: 17px;
-    color: #e4ede6;
-    max-width: 580px;
-    margin: 0 0 30px;
-  }
-  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-slogan em { font-style: italic; color: #cbe3d1; }
+  .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .btn-wa {
     background: var(--wa);
     color: #fff;
@@ -434,15 +458,14 @@
 
 <header>
   <div class="wrap nav-bar">
-    <a class="brand" href="#top">
-      <strong>MAKE</strong>
-      <span>Brunch · Kaffee · Kuchen</span>
+    <a class="brand" href="#top" aria-label="MAKE Startseite">
+      <img class="brand-logo-img" src="image_f1375d.jpg" alt="MAKE Logo">
     </a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Hauptnavigation">
-        <a href="#warum-make">Warum MAKE</a>
-        <a href="#menue">Menü</a>
         <a href="#einblicke">Einblicke</a>
+        <a href="#menue">Menü</a>
+        <a href="#warum-make">Warum MAKE</a>
         <a href="#reservieren">Reservieren</a>
       </nav>
       <a class="res-pill" href="#reservieren">Tisch anfragen</a>
@@ -450,9 +473,9 @@
     </div>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobiles Menü">
-    <a href="#warum-make">Warum MAKE</a>
-    <a href="#menue">Speise- &amp; Getränkekarte</a>
     <a href="#einblicke">Einblicke</a>
+    <a href="#menue">Speise- &amp; Getränkekarte</a>
+    <a href="#warum-make">Warum MAKE</a>
     <a href="#reservieren">Tisch reservieren</a>
   </nav>
 </header>
@@ -460,10 +483,20 @@
 <main id="top">
 
 <section class="hero">
+  <img
+    class="hero-bg-img"
+    src="cafe-interior.jpg"
+    alt=""
+    aria-hidden="true"
+    data-fallbacks="cafe-interior.jpeg,cafe-interior.png,cafe-interior.webp,CAFE-INTERIOR.jpg"
+    onerror="if (this.dataset.fallbacks) { var list = this.dataset.fallbacks.split(','); this.dataset.fallbacks = list.slice(1).join(','); if (list[0]) { this.src = list[0]; return; } } this.style.display='none';"
+  >
   <div class="wrap hero-inner reveal">
-    <div class="eyebrow">Kempten (Allgäu) · Frühstück bis 13:00 Uhr</div>
-    <h1>Warmer Brunch, <em>feiner Kaffee</em> &amp; süße Momente.</h1>
-    <p class="hero-lead">Von herzhaften Pfannengerichten und knusprigem Toast über hausgemachte Kuchen bis zu Schoko-Erdbeeren – bei MAKE in Kempten startest du entspannt in den Tag[cite: 12, 13, 15, 17].</p>
+    <div class="hero-logo" aria-label="MAKE – Brunch Kaffee Kuchen">
+      <img class="hero-logo-img" src="image_f1375d.jpg" alt="MAKE – Brunch Kaffee Kuchen Logo">
+    </div>
+
+    <h1 class="hero-slogan">Warmer Brunch, <em>feiner Kaffee</em> &amp; süße Momente.</h1>
     <div class="hero-btns">
       <a class="btn-wa" href="#reservieren">Per WhatsApp oder Google anfragen</a>
       <a class="btn-ghost" href="#menue">Karte ansehen</a>
@@ -471,30 +504,30 @@
   </div>
 </section>
 
-<section id="warum-make" class="section">
+<section id="einblicke" class="section">
   <div class="wrap">
     <div class="reveal">
-      <p class="kicker">Referenz-Struktur</p>
-      <h2>Warum MAKE?</h2>
-      <p class="sec-lead">Ein gemütliches Café in Kempten, das Frühstücksklassiker, liebevolle Details und entspannte Atmosphäre verbindet[cite: 11, 14, 17].</p>
+      <p class="kicker">Impressionen</p>
+      <h2>Einblicke ins Café</h2>
+      <p class="sec-lead">Deine hochgeladenen Fotos direkt an den passenden Stellen eingebunden.</p>
     </div>
-
-    <div class="why-grid">
-      <article class="why-card reveal delay-1">
-        <div class="why-num">01</div>
-        <h3>Ehrliches Frühstück bis 13:00 Uhr</h3>
-        <p>Frühstücksteller, warme Pfannengerichte wie Menemen oder Sucuk mit Ei sowie frisch belegte Toasts für Frühaufsteher und Langschläfer[cite: 17, 19].</p>
-      </article>
-      <article class="why-card reveal delay-2">
-        <div class="why-num">02</div>
-        <h3>Kuchen, Pistazien &amp; Schoko-Erdbeeren</h3>
-        <p>Täglich frische Vitrine mit Torten, Gebäck und Schoko-Erdbeeren – ideal für eine Pause am Nachmittag[cite: 12, 13, 15, 17].</p>
-      </article>
-      <article class="why-card reveal delay-3">
-        <div class="why-num">03</div>
-        <h3>Regionale Akzente &amp; Wohlfühl-Raum</h3>
-        <p>Warme Kupferleuchten, Allgäuer Imkerhonig an der Theke und ein helles, stilvolles Ambiente in Kempten[cite: 11, 13, 14].</p>
-      </article>
+    <div class="gallery-grid">
+      <figure class="gal-card reveal delay-1">
+        <img src="theke-kuchen.jpg" alt="Kuchenvitrine und Waage bei MAKE" onerror="this.style.background='#cddbd1';">
+        <figcaption><strong>Frische Kuchenvitrine</strong>Torten, Gebäck &amp; Tagesangebote.</figcaption>
+      </figure>
+      <figure class="gal-card reveal delay-2">
+        <img src="schoko-erdbeeren.jpg" alt="Schoko-Erdbeeren im Becher von MAKE" onerror="this.style.background='#cddbd1';">
+        <figcaption><strong>Schoko-Erdbeeren</strong>Feine Schokolade &amp; frische Beeren.</figcaption>
+      </figure>
+      <figure class="gal-card reveal delay-3">
+        <img src="pistazien-gebaeck.jpg" alt="Pistazien-Gebäck auf Keramik" onerror="this.style.background='#cddbd1';">
+        <figcaption><strong>Feines Gebäck</strong>Knusprig &amp; aromatisch serviert.</figcaption>
+      </figure>
+      <figure class="gal-card reveal delay-3">
+        <img src="honig.jpg" alt="Honiggläser auf der Theke" onerror="this.style.background='#cddbd1';">
+        <figcaption><strong>Lokale Produkte</strong>Imkerhonig &amp; Aufstriche.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -504,7 +537,7 @@
     <div class="reveal">
       <p class="kicker">Aus der Kreidetafel</p>
       <h2>Menü &amp; Getränke</h2>
-      <p class="sec-lead">Alle Preise und Extras orientieren sich an den ausgehängten Tafeln im Café (Änderungen vorbehalten)[cite: 17, 18, 19, 20].</p>
+      <p class="sec-lead">Alle Preise und Extras orientieren sich an den ausgehängten Tafeln im Café (Änderungen vorbehalten).</p>
     </div>
 
     <div class="tabs reveal delay-1" role="tablist">
@@ -515,87 +548,87 @@
 
     <div class="menu-panel active reveal delay-2" id="tab-fruehstueck">
       <div class="dish">
-        <div><h4>Frühstücksteller</h4><p>Käse, Brot, Oliven, Gemüse &amp; Obst, 1× gekochtes Ei, Rinderschinken, versch. Aufstriche, 1× Tee &amp; O-Saft[cite: 17, 20].</p></div>
+        <div><h4>Frühstücksteller</h4><p>Käse, Brot, Oliven, Gemüse &amp; Obst, 1× gekochtes Ei, Rinderschinken, versch. Aufstriche, 1× Tee &amp; O-Saft.</p></div>
         <span class="price">15,00 €</span>
       </div>
       <div class="dish">
-        <div><h4>Pfannengerichte</h4><p>Sucuk + Tomate, Sucuk mit Ei oder Menemen[cite: 17, 19, 20].</p></div>
+        <div><h4>Pfannengerichte</h4><p>Sucuk + Tomate, Sucuk mit Ei oder Menemen.</p></div>
         <span class="price">9,50 €</span>
       </div>
       <div class="dish">
-        <div><h4>Extras (Käse / Rinderschinken)</h4><p>Käse +2,50 € · Rinderschinken +3,50 €[cite: 17, 18, 19].</p></div>
+        <div><h4>Extras (Käse / Rinderschinken)</h4><p>Käse +2,50 € · Rinderschinken +3,50 €.</p></div>
         <span class="price">ab 2,50 €</span>
       </div>
       <div class="dish">
-        <div><h4>Brotkorb &amp; Schälchen</h4><p>Brotkorb +3–4 € · Schälchen +2,50–3,00 €[cite: 17, 18, 19].</p></div>
+        <div><h4>Brotkorb &amp; Schälchen</h4><p>Brotkorb +3–4 € · Schälchen +2,50–3,00 €.</p></div>
         <span class="price">ab 2,50 €</span>
       </div>
     </div>
 
     <div class="menu-panel" id="tab-toast">
       <div class="dish">
-        <div><h4>Grilled Cheese Toast</h4><p>Warm, knusprig und herzhaft[cite: 17, 18, 19].</p></div>
+        <div><h4>Grilled Cheese Toast</h4><p>Warm, knusprig und herzhaft.</p></div>
         <span class="price">5,00 €</span>
       </div>
       <div class="dish">
-        <div><h4>Sucuk Toast / Pute Toast</h4><p>Frisch zubereitet als Snack oder Brunch[cite: 17, 18, 19].</p></div>
+        <div><h4>Sucuk Toast / Pute Toast</h4><p>Frisch zubereitet als Snack oder Brunch.</p></div>
         <span class="price">6,50 €</span>
       </div>
       <div class="dish">
-        <div><h4>Special Toast</h4><p>Mit Tee, Sucuk mit Ei, Salat &amp; Tomate[cite: 17, 18, 19].</p></div>
+        <div><h4>Special Toast</h4><p>Mit Tee, Sucuk mit Ei, Salat &amp; Tomate.</p></div>
         <span class="price">8,50 €</span>
       </div>
       <div class="dish">
-        <div><h4>Müsli-Bowl</h4><p>Joghurt, Granola, Chia-Pudding &amp; Früchte[cite: 17, 18, 19].</p></div>
+        <div><h4>Müsli-Bowl</h4><p>Joghurt, Granola, Chia-Pudding &amp; Früchte.</p></div>
         <span class="price">8,50 €</span>
       </div>
     </div>
 
     <div class="menu-panel" id="tab-kaffee">
       <div class="dish">
-        <div><h4>Espresso / Türk. Tee</h4><p>Espresso 2,00 € · Türk. Tee 1,50 €[cite: 17, 18, 19].</p></div>
+        <div><h4>Espresso / Türk. Tee</h4><p>Espresso 2,00 € · Türk. Tee 1,50 €.</p></div>
         <span class="price">ab 1,50 €</span>
       </div>
       <div class="dish">
-        <div><h4>Cappuccino / Café Crème</h4><p>Café Crème 3,20 € · Cappuccino 3,50–3,80 €[cite: 17, 18, 19].</p></div>
+        <div><h4>Cappuccino / Café Crème</h4><p>Café Crème 3,20 € · Cappuccino 3,50–3,80 €.</p></div>
         <span class="price">ab 3,20 €</span>
       </div>
       <div class="dish">
-        <div><h4>Latte Macchiato / Milchkaffee</h4><p>Türk. Kaffee &amp; Espresso Macchiato je 3,00 € · Latte/Milchkaffee 3,90–4,50 €[cite: 17, 18, 19].</p></div>
+        <div><h4>Latte Macchiato / Milchkaffee</h4><p>Türk. Kaffee &amp; Espresso Macchiato je 3,00 € · Latte/Milchkaffee 3,90–4,50 €.</p></div>
         <span class="price">ab 3,00 €</span>
       </div>
       <div class="dish">
-        <div><h4>Schoko-Erdbeeren &amp; Kuchen</h4><p>Schoko-Erdbeeren 5,50 € · Tageskuchen &amp; Gebäck aus der Vitrine[cite: 12, 13, 16, 17].</p></div>
+        <div><h4>Schoko-Erdbeeren &amp; Kuchen</h4><p>Schoko-Erdbeeren 5,50 € · Tageskuchen &amp; Gebäck aus der Vitrine.</p></div>
         <span class="price">5,50 €</span>
       </div>
     </div>
   </div>
 </section>
 
-<section id="einblicke" class="section">
+<section id="warum-make" class="section">
   <div class="wrap">
     <div class="reveal">
-      <p class="kicker">Impressionen</p>
-      <h2>Einblicke ins Café</h2>
-      <p class="sec-lead">Deine hochgeladenen Fotos direkt an den passenden Stellen eingebunden[cite: 11, 12, 14, 16].</p>
+      <p class="kicker">Referenz-Struktur</p>
+      <h2>Warum MAKE?</h2>
+      <p class="sec-lead">Ein gemütliches Café in Kempten, das Frühstücksklassiker, liebevolle Details und entspannte Atmosphäre verbindet.</p>
     </div>
-    <div class="gallery-grid">
-      <figure class="gal-card reveal delay-1">
-        <img src="theke-kuchen.jpg" alt="Kuchenvitrine und Waage bei MAKE" onerror="this.style.background='#cddbd1';">
-        <figcaption><strong>Frische Kuchenvitrine</strong>Torten, Gebäck &amp; Tagesangebote[cite: 13, 15].</figcaption>
-      </figure>
-      <figure class="gal-card reveal delay-2">
-        <img src="schoko-erdbeeren.jpg" alt="Schoko-Erdbeeren im Becher von MAKE" onerror="this.style.background='#cddbd1';">
-        <figcaption><strong>Schoko-Erdbeeren</strong>Feine Schokolade &amp; frische Beeren[cite: 12].</figcaption>
-      </figure>
-      <figure class="gal-card reveal delay-3">
-        <img src="pistazien-gebaeck.jpg" alt="Pistazien-Gebäck auf Keramik" onerror="this.style.background='#cddbd1';">
-        <figcaption><strong>Feines Gebäck</strong>Knusprig &amp; aromatisch serviert[cite: 16].</figcaption>
-      </figure>
-      <figure class="gal-card reveal delay-3">
-        <img src="honig.jpg" alt="Honiggläser auf der Theke" onerror="this.style.background='#cddbd1';">
-        <figcaption><strong>Lokale Produkte</strong>Imkerhonig &amp; Aufstriche[cite: 14].</figcaption>
-      </figure>
+
+    <div class="why-grid">
+      <article class="why-card reveal delay-1">
+        <div class="why-num">01</div>
+        <h3>Ehrliches Frühstück bis 13:00 Uhr</h3>
+        <p>Frühstücksteller, warme Pfannengerichte wie Menemen oder Sucuk mit Ei sowie frisch belegte Toasts für Frühaufsteher und Langschläfer.</p>
+      </article>
+      <article class="why-card reveal delay-2">
+        <div class="why-num">02</div>
+        <h3>Kuchen, Pistazien &amp; Schoko-Erdbeeren</h3>
+        <p>Täglich frische Vitrine mit Torten, Gebäck und Schoko-Erdbeeren – ideal für eine Pause am Nachmittag.</p>
+      </article>
+      <article class="why-card reveal delay-3">
+        <div class="why-num">03</div>
+        <h3>Regionale Akzente &amp; Wohlfühl-Raum</h3>
+        <p>Warme Kupferleuchten, Allgäuer Imkerhonig an der Theke und ein helles, stilvolles Ambiente in Kempten.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -606,9 +639,9 @@
       <h3>Reservierung &amp; Google</h3>
       <p>Sende deine Anfrage direkt per WhatsApp oder über Google (E-Mail/Gmail) – und finde den Standort sofort auf Google Maps.</p>
       <div class="info-rows">
-        <div><strong>Café</strong><span>MAKE · Brunch · Kaffee · Kuchen · Kempten[cite: 11, 17]</span></div>
-        <div><strong>Lage</strong><span>Ecke Lindauer Str. / Frühlingsstraße, Kempten[cite: 11]</span></div>
-        <div><strong>Frühstückszeit</strong><span>Bis 13:00 Uhr (laut Tafel)[cite: 17]</span></div>
+        <div><strong>Café</strong><span>MAKE · Brunch · Kaffee · Kuchen · Kempten</span></div>
+        <div><strong>Lage</strong><span>Ecke Lindauer Str. / Frühlingsstraße, Kempten</span></div>
+        <div><strong>Frühstückszeit</strong><span>Bis 13:00 Uhr (laut Tafel)</span></div>
       </div>
       <div class="google-links">
         <a class="google-link" href="https://maps.app.goo.gl/tz5UUfA5L7vH8U366" target="_blank" rel="noopener">Google Maps öffnen</a>
